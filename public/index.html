@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="pixora">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixOra AI Command Center | 3D Operations Dashboard</title>
+<meta name="description" content="Interactive 3D AI Operations & Global Telemetry Command Center designed by Eng:AbdallahOmar (PixOra).">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="sidebar">
+    <div class="brand">
+      <div class="bmark">&lt;/&gt;</div>
+      <div><b>PIX_ORA AI</b><small data-i="sub">مركز القيادة ثلاثي الأبعاد</small></div>
+    </div>
+    <nav class="snav" id="sideNav">
+      <button type="button" class="on" data-view="all"><span class="ic">◉</span><span data-i="navOver">نظرة عامة</span></button>
+      <button type="button" data-view="globe"><span class="ic">◎</span><span data-i="navNodes">خريطة السيرفرات 3D</span></button>
+      <button type="button" data-view="copilot"><span class="ic">✦</span><span data-i="navAi">مساعد الذكاء الاصطناعي</span></button>
+      <button type="button" data-view="ops"><span class="ic">▤</span><span data-i="navOps">العمليات الحية</span></button>
+    </nav>
+    <div class="side-foot">
+      <div class="themes">
+        <span data-i="accent">اللون</span>
+        <div class="tdots" id="themeDots">
+          <button type="button" class="on" data-th="pixora" style="background:linear-gradient(135deg,#8b5cf6,#5ee7ff)" aria-label="PixOra"></button>
+          <button type="button" data-th="cyan" style="background:linear-gradient(135deg,#06b6d4,#67e8f9)" aria-label="Cyan"></button>
+          <button type="button" data-th="gold" style="background:linear-gradient(135deg,#c9a45e,#f3dba8)" aria-label="Gold"></button>
+        </div>
+      </div>
+      <div class="eng-tag">Designed by Eng:AbdallahOmar</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <button class="mbtn" id="menuToggle" type="button" aria-label="Menu">☰</button>
+      <div class="top-title">
+        <h1 data-i="title">مركز عمليات الذكاء الاصطناعي</h1>
+        <small id="regionSub" data-i="subtitle">مراقبة حيّة للأداء العالمي ونقاط الاستجابة</small>
+      </div>
+      <div class="search">
+        <input id="searchBox" type="search" placeholder="ابحث في العمليات أو الوكلاء...">
+      </div>
+      <div class="live-pill"><i></i><span>LIVE · 99.98%</span></div>
+      <button class="pill-btn" id="langToggle" type="button">English</button>
+    </header>
+
+    <section class="kpis" id="kpiGrid"></section>
+
+    <section class="grid-mid">
+      <article class="card3d globe-card" id="secGlobe">
+        <div class="chead">
+          <div>
+            <h2 data-i="globeT">شبكة البيانات العالمية 3D</h2>
+            <small data-i="globeS">اسحب لتدوير الكرة أو اختر منطقة لتحديث كل الأرقام فوراً</small>
+          </div>
+          <div class="regions" id="regionBtns"></div>
+        </div>
+                <div class="globe-stage" id="globeStage">
+          <canvas id="globeCanvas"></canvas>
+          <div class="globe-labels" id="globeLabels"></div>
+          <div class="zoom-ctrls">
+            <button type="button" id="zoomIn" title="Zoom In" aria-label="Zoom In">+</button>
+            <button type="button" id="zoomOut" title="Zoom Out" aria-label="Zoom Out">−</button>
+            <button type="button" id="zoomReset" title="Reset View" aria-label="Reset View">⟲</button>
+          </div>
+          <div class="globe-hud">
+            <span class="hud-chip"><span data-i="hudNode">النقطة النشطة:</span> <b id="hudRegion">Global Mesh</b></span>
+            <span class="hud-chip"><span data-i="hudZoom">الزوم:</span> <b id="hudZoom">100%</b></span>
+            <span class="hud-chip"><span data-i="hudLat">زمن الاستجابة:</span> <b id="hudPing">18 ms</b></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card3d copilot" id="secCopilot">
+        <div class="chead">
+          <div>
+            <h2 data-i="aiT">مساعد PixOra الذكي</h2>
+            <small data-i="aiS">تحليل فوري لبيانات المنطقة المختارة</small>
+          </div>
+          <span class="delta hi">AI Online</span>
+        </div>
+        <div class="chat-log" id="chatLog"></div>
+        <div class="prompts" id="promptChips"></div>
+        <form class="cinput" id="aiForm">
+          <input id="aiInput" type="text" placeholder="اسأل المساعد عن الأداء أو الإيرادات...">
+          <button type="submit" data-i="send">إرسال</button>
+        </form>
+      </article>
+    </section>
+
+        <section class="health-strip" id="healthStrip"></section>
+
+    <section class="grid-bot">
+      <article class="card3d">
+        <div class="chead">
+          <div>
+            <h2 data-i="chartT">مؤشر الأداء والطلبات</h2>
+            <small data-i="chartS">مرّر على النقاط لعرض التفاصيل اللحظية</small>
+          </div>
+          <div class="regions" id="tfBtns">
+            <button type="button" class="rbtn on" data-tf="24h">24H</button>
+            <button type="button" class="rbtn" data-tf="7d">7D</button>
+            <button type="button" class="rbtn" data-tf="30d">30D</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <svg class="chart-svg" id="perfChart" viewBox="0 0 560 220" preserveAspectRatio="none"></svg>
+          <div class="chart-tip" id="chartTip"></div>
+        </div>
+      </article>
+
+      <article class="card3d" id="secOps">
+        <div class="chead">
+          <div>
+            <h2 data-i="opsT">سجل العمليات والوكلاء</h2>
+            <small data-i="opsS">تحديث لحظي حسب المنطقة وحالة التنفيذ</small>
+          </div>
+          <div class="regions" id="statusBtns">
+            <button type="button" class="rbtn on" data-st="all" data-i="stAll">الكل</button>
+            <button type="button" class="rbtn" data-st="ok" data-i="stOk">مكتمل</button>
+            <button type="button" class="rbtn" data-st="run" data-i="stRun">قيد التشغيل</button>
+            <button type="button" class="rbtn" data-st="warn" data-i="stWarn">تنبيه</button>
+          </div>
+        </div>
+        <div class="tscroll">
+          <table>
+            <thead>
+              <tr>
+                <th data-i="thAgent">الوكيل / الخدمة</th>
+                <th data-i="thReg">المنطقة</th>
+                <th data-i="thLat">الاستجابة</th>
+                <th data-i="thVal">الحجم</th>
+                <th data-i="thSt">الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="opsBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
